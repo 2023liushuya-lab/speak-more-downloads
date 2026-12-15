@@ -1,0 +1,11 @@
+{
+  "version": "0.1.0-beta.7",
+  "notes": "v0.1.0-beta.7 改进了客户端更新流程，并减少了使用腾讯云语音识别时重复查询 AppId 的等待。\n\n### 首次安装提示（未公证内测版）\n\n当前测试版使用开发签名、尚未通过 Apple 公证。首次打开若弹出 **“Apple 无法验证‘Speak More’”**：\n\n1. 在弹窗中点 **「完成」**（**切勿点蓝色的「移到废纸篓」**）。\n2. 打开 **系统设置 → 隐私与安全性**，滑到底部找到 Speak More 阻止提示。\n3. 点击 **「仍要打开」** 并输入开机密码或指纹。\n\n把 `Speak More.app` 拖入「应用程序」后，也可执行以下命令仅对该应用移除隔离标记：\n\n```sh\nxattr -dr com.apple.quarantine \"/Applications/Speak More.app\"\n```\n\n### 更新内容\n\n- **客户端更新**（#20）：更新包下载中断后支持断点续传。检查更新时会绕过缓存获取最新清单。安装完成后，旧进程会安全退出，再启动新版客户端，避免两个实例争用。\n- **腾讯云语音识别**（#21）：成功查询到的 AppId 按凭据指纹缓存在内存中，有效期为 1 小时，期间可复用。缓存不落盘，失败结果不缓存，遇到鉴权异常时对应缓存自动失效。诊断现在区分连接超时和握手超时，并提供更具体的腾讯云账户与语音识别错误原因码。\n- **文档与预览**：中英文 README 展示单色桌面界面的预览截图（#19），下载链接已更新至 v0.1.0-beta.7。\n\n### 升级与兼容说明\n\n- **升级方式**：已安装 `beta.4` / `beta.5` / `beta.6` 的用户可在客户端弹出更新提示后直接点击「更新并重启」（或在「设置 → 软件更新」手动检查）；更早版本请下载 DMG 拖入“应用程序”手动覆盖一次。\n- **系统要求**：适用于 macOS 14 或以上版本的 Apple Silicon Mac。此测试版使用开发签名，尚未获得 Apple 公证，升级后 macOS 可能要求重新确认麦克风 / 辅助功能权限。\n- **源码与许可**：同一发布页提供对应版本的源码快照与许可证。",
+  "pub_date": "2026-11-29T12:06:51.676Z",
+  "platforms": {
+    "darwin-aarch64": {
+      "url": "https://github.com/2023liushuya-lab/speak-more-downloads/releases/download/v0.1.0-beta.7/SpeakMore-macOS-arm64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRdnBFK1NXYVlOeG5xNjZ4cmlROW9tcGtHRmNPZldxRGJNQi9VMmUzT3ZNOVdaaGYwN1N3cDZPZHludTc4VzNVbjlCY29EcHVBZVVQUmEzNVNKYksrUFVOVllEOVJPSkE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTU0MDEwCWZpbGU6U3BlYWtNb3JlLW1hY09TLWFybTY0LmFwcC50YXIuZ3oJdmVyc2lvbjowLjEuMC1iZXRhLjcKVC96RTFKdGZKZjBwTkxaYjkxb0pjTVF2M245KzdMUjRGN1p0blE5UVJWQjBoSHVNcVNCc2l4OGZsYmhTY1VKaFdmT0tiNHpCYlQyWFZwWC9lcjFtRGc9PQo="
+    }
+  }
+}
